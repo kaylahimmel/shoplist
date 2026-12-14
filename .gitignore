@@ -27,8 +27,7 @@ expo-env.d.ts
 
 # debug
 npm-debug.*
-yarn-debug.*
-yarn-error.*
+pnpm-debug.*
 
 # macOS
 .DS_Store
@@ -39,3 +38,7 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
+
+# other package managers' lockfiles (this project uses pnpm-lock.yaml)
+yarn.lock
+package-lock.json
