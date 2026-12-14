@@ -13,5 +13,16 @@ export default [
       "react-native/no-unused-styles": "error",
     },
   },
+  {
+    // TypeScript already checks these, and eslint-plugin-import misreads
+    // some packages' type exports (e.g. expo-notifications' AndroidImportance).
+    // https://typescript-eslint.io/troubleshooting/typed-linting/performance/#eslint-plugin-import
+    files: ["**/*.ts", "**/*.tsx"],
+    rules: {
+      "import/namespace": "off",
+      "import/named": "off",
+      "import/default": "off",
+    },
+  },
   { ignores: ["dist/*", ".expo/*", "node_modules/*"] },
 ];
