@@ -26,6 +26,15 @@
           "resizeMode": "contain",
           "enableFullScreenImage_legacy": true
         }
+      ],
+      "expo-status-bar",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "enableSceneSupport": true
+          }
+        }
       ]
     ],
     "scheme": "shoplist",
