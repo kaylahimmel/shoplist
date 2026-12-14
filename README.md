@@ -44,7 +44,7 @@ The app features a minimalist design focused on functionality and user experienc
 ### Prerequisites
 
 - Node.js 20.19.4 or higher
-- Yarn 1.22 (the project uses `yarn.lock`; don't mix in npm)
+- pnpm 12 (the project uses `pnpm-lock.yaml`; don't mix in npm or yarn). The `packageManager` field in `package.json` pins the version for Corepack and mise.
 - **Android:** Android Studio with an emulator (AVD) set up, JDK 17, and `ANDROID_HOME` set
 - **iOS:** Xcode with an iOS simulator runtime installed
 
@@ -62,21 +62,21 @@ cd shoplist
 2. Install dependencies:
 
 ```bash
-yarn install --frozen-lockfile
+pnpm install --frozen-lockfile
 ```
 
 ### Running the app
 
-ShopList uses a **development build** (`expo-dev-client`), not Expo Go. The app has to be built and installed on the emulator or simulator once before `yarn start` can open it. The `android/` and `ios/` folders are generated from `app.json` by `expo prebuild` and aren't committed.
+ShopList uses a **development build** (`expo-dev-client`), not Expo Go. The app has to be built and installed on the emulator or simulator once before `pnpm start` can open it. The `android/` and `ios/` folders are generated from `app.json` by `expo prebuild` and aren't committed.
 
 1. Start your Android emulator or iOS simulator.
 
 2. Build, install and run the app. The first build takes several minutes; later builds are incremental.
 
 ```bash
-yarn android
+pnpm android
 # or
-yarn ios
+pnpm ios
 ```
 
 This creates the `android/` or `ios/` folder if it's missing, builds the app, installs it, and starts Metro.
@@ -84,27 +84,27 @@ This creates the `android/` or `ios/` folder if it's missing, builds the app, in
 3. After that, while the native code hasn't changed, you only need Metro:
 
 ```bash
-yarn start
+pnpm start
 # then press a (Android) or i (iOS)
 ```
 
-Rebuild with `yarn android` / `yarn ios` after you add or upgrade a package with native code, change `app.json`, or upgrade Expo.
+Rebuild with `pnpm android` / `pnpm ios` after you add or upgrade a package with native code, change `app.json`, or upgrade Expo.
 
 ### Scripts
 
 | Script | What it does |
 | --- | --- |
-| `yarn start` | Starts Metro for an installed development build |
-| `yarn android` / `yarn ios` | Builds and installs the development build, then starts Metro |
-| `yarn build:android` / `yarn build:ios` | Builds and installs the development build without starting Metro |
-| `yarn native:clean` | Deletes and regenerates the `android/` and `ios/` folders from `app.json` |
-| `yarn lint` | Runs ESLint with Prettier |
+| `pnpm start` | Starts Metro for an installed development build |
+| `pnpm android` / `pnpm ios` | Builds and installs the development build, then starts Metro |
+| `pnpm build:android` / `pnpm build:ios` | Builds and installs the development build without starting Metro |
+| `pnpm native:clean` | Deletes and regenerates the `android/` and `ios/` folders from `app.json` |
+| `pnpm lint` | Runs ESLint with Prettier |
 
-To pick a specific emulator or simulator, pass its name: `yarn android --device Pixel_8_Pro_API_36`. On Android that's the AVD name, not the `adb devices` ID.
+To pick a specific emulator or simulator, pass its name: `pnpm android --device Pixel_8_Pro_API_36`. On Android that's the AVD name, not the `adb devices` ID.
 
 ### Troubleshooting
 
-- **"No development build (com.shoplist.app) for this project is installed":** the app isn't on that device yet. Run `yarn android` or `yarn ios`.
+- **"No development build (com.shoplist.app) for this project is installed":** the app isn't on that device yet. Run `pnpm android` or `pnpm ios`.
 - **"Can't determine id of Simulator app":** Xcode 27.2 replaced the Simulator app with DeviceHub, and Expo SDK 54's CLI only looks for Simulator. iOS simulator builds need Expo SDK 57 or later. Until then, use Android, or build `ios/` from Xcode (`xed ios`, then ⌘R).
 
 ## 📱 Features

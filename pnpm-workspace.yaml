@@ -1,0 +1,17 @@
+# pnpm settings for this project (pnpm doesn't read settings from package.json).
+
+# Security pins carried over from yarn `resolutions` until Expo/React Native
+# ship versions that depend on fixed releases.
+overrides:
+  node-forge: ^1.3.3
+  tar: ^7.5.0
+  undici: ^6.23.0
+
+# Match the Yarn 1 tree: don't add peers the app doesn't declare. Otherwise
+# expo-router's react-dom peer pulls in a react-dom that doesn't match react.
+autoInstallPeers: false
+
+# Dependency install scripts pnpm may run (it blocks the rest).
+allowBuilds:
+  # Checks its native binary is present (used by eslint-config-expo).
+  unrs-resolver@1.11.1: true
