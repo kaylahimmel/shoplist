@@ -1,6 +1,5 @@
-import { router } from 'expo-router';
-import { Link } from 'expo-router';
-import { Text, View, StyleSheet, Button } from 'react-native';
+import { router, Link } from "expo-router";
+import { Text, View, StyleSheet, Button } from "react-native";
 
 export default function App() {
   return (
@@ -14,8 +13,8 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   text: {
     fontSize: 24,

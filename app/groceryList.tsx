@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 import {
   FlatList,
   StyleSheet,
@@ -6,21 +6,21 @@ import {
   View,
   Text,
   LayoutAnimation,
-} from 'react-native';
-import * as Haptics from 'expo-haptics';
-import { theme } from '../theme';
-import { ShoppingListItem } from '../components/ShoppingListItem';
-import { ShoppingListItemType } from '../types/shoppingList.types';
-import { orderList } from '../utils/orderList';
-import { getFromStorage, setSaveToStorage } from '../utils/storage';
+} from "react-native";
+import * as Haptics from "expo-haptics";
+import { theme } from "../theme";
+import { ShoppingListItem } from "../components/ShoppingListItem";
+import { ShoppingListItemType } from "../types/shoppingList.types";
+import { orderList } from "../utils/orderList";
+import { getFromStorage, setSaveToStorage } from "../utils/storage";
 
-const storageKey = 'shopping-list';
+const storageKey = "shopping-list";
 
 export default function GroceryListScreen() {
   const [shoppingList, setShoppingList] = useState<ShoppingListItemType[]>([]);
   const [value, setValue] = useState<string>();
   const animateEaseIn = LayoutAnimation.configureNext(
-    LayoutAnimation.Presets.easeInEaseOut
+    LayoutAnimation.Presets.easeInEaseOut,
   );
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function GroceryListScreen() {
       animateEaseIn;
       setShoppingList(newShoppingList);
       setSaveToStorage(storageKey, shoppingList);
-      setValue('');
+      setValue("");
     }
   };
 
@@ -96,11 +96,11 @@ export default function GroceryListScreen() {
       }
       ListHeaderComponent={
         <TextInput
-          placeholder={'ex: bread'}
+          placeholder={"ex: bread"}
           style={styles.textInput}
           value={value}
           onChangeText={setValue}
-          returnKeyType={'done'}
+          returnKeyType={"done"}
           onSubmitEditing={handleSubmit}
         />
       }
@@ -136,8 +136,8 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colorWhite,
   },
   listEmptyContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     marginVertical: 18,
   },
 });
