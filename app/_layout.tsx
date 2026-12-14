@@ -1,6 +1,6 @@
-import { Tabs } from 'expo-router';
-import Entypo from '@expo/vector-icons/Entypo';
-import { theme } from '../theme';
+import { Tabs } from "expo-router";
+import Entypo from "@expo/vector-icons/Entypo";
+import { theme } from "../theme";
 
 export default function Layout() {
   return (
@@ -14,17 +14,11 @@ export default function Layout() {
       <Tabs.Screen
         name="categories"
         options={{
-          title: 'Categories',
+          title: "Categories",
           headerShown: false,
           tabBarIcon: ({ color, size }) => {
             {
-              return (
-                <Entypo
-                  name="menu"
-                  size={size}
-                  color={color}
-                />
-              );
+              return <Entypo name="menu" size={size} color={color} />;
             }
           },
         }}
@@ -32,30 +26,18 @@ export default function Layout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
+          title: "Profile",
           tabBarIcon: ({ color, size }) => {
-            return (
-              <Entypo
-                name="image"
-                size={size}
-                color={color}
-              />
-            );
+            return <Entypo name="image" size={size} color={color} />;
           },
         }}
       />
       <Tabs.Screen
         name="groceryList"
         options={{
-          title: 'Shopping List',
+          title: "Shopping List",
           tabBarIcon: ({ color, size }) => {
-            return (
-              <Entypo
-                name="list"
-                size={size}
-                color={color}
-              />
-            );
+            return <Entypo name="list" size={size} color={color} />;
           },
         }}
       />
