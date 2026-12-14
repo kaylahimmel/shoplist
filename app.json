@@ -14,7 +14,11 @@
     },
     "name": "shoplist",
     "orientation": "portrait",
-    "plugins": ["expo-router", "expo-notifications"],
+    "plugins": [
+      "expo-router",
+      "expo-notifications",
+      "expo-font"
+    ],
     "scheme": "shoplist",
     "slug": "shoplist",
     "splash": {
