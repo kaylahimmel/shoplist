@@ -15,8 +15,8 @@ export function orderList(shoppingList: ShoppingListItemType[]) {
       return -1;
     }
     if (!firstItem && !secondItem) {
-      return item2?.lastUpdatedTimestamp - item1?.lastUpdatedTimestamp
+      return item2?.lastUpdatedTimestamp - item1?.lastUpdatedTimestamp;
     }
     return 0;
   });
-};
+}

@@ -1,7 +1,7 @@
-import { TouchableOpacity, View, Text, Alert, Pressable } from 'react-native';
-import Entypo from '@expo/vector-icons/Entypo';
-import { theme } from '../theme';
-import { styles } from './ShoppingListItem.styles';
+import { TouchableOpacity, View, Text, Alert, Pressable } from "react-native";
+import Entypo from "@expo/vector-icons/Entypo";
+import { theme } from "../theme";
+import { styles } from "./ShoppingListItem.styles";
 
 type ShoppingListItemProps = {
   name: string;
@@ -18,15 +18,15 @@ export const ShoppingListItem = ({
 }: ShoppingListItemProps) => {
   // Delete button
   const handleDelete = () => {
-    Alert.alert(`Are you sure you want to delete ${name}?`, '', [
+    Alert.alert(`Are you sure you want to delete ${name}?`, "", [
       {
-        text: 'Yes',
+        text: "Yes",
         onPress: () => onDelete(),
-        style: 'destructive',
+        style: "destructive",
       },
       {
-        text: 'Cancel',
-        style: 'cancel',
+        text: "Cancel",
+        style: "cancel",
       },
     ]);
   };
@@ -42,7 +42,7 @@ export const ShoppingListItem = ({
     >
       <View style={styles.row}>
         <Entypo
-          name={isCompleted ? 'check' : 'circle'}
+          name={isCompleted ? "check" : "circle"}
           size={24}
           color={isCompleted ? theme.colorGrey : theme.colorGreen}
         />
@@ -56,10 +56,7 @@ export const ShoppingListItem = ({
           {name}
         </Text>
       </View>
-      <TouchableOpacity
-        hitSlop={20}
-        onPress={handleDelete}
-      >
+      <TouchableOpacity hitSlop={20} onPress={handleDelete}>
         <Entypo
           name="circle-with-cross"
           size={24}

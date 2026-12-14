@@ -15,4 +15,4 @@ export async function getFromStorage(key: string) {
   } catch {
     return null;
   }
-};
+}
