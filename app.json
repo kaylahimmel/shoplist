@@ -27,7 +27,8 @@
           "enableFullScreenImage_legacy": true
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-system-ui"
     ],
     "scheme": "shoplist",
     "slug": "shoplist",

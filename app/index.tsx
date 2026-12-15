@@ -1,5 +1,5 @@
-import { router, Link } from "expo-router";
-import { Text, View, StyleSheet, Button } from "react-native";
+import { Link } from "expo-router";
+import { Text, View, StyleSheet } from "react-native";
 
 export default function App() {
   return (

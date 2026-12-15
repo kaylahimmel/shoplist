@@ -1,5 +1,5 @@
 import { TouchableOpacity, View, Text, Alert, Pressable } from "react-native";
-import Entypo from "@expo/vector-icons/Entypo";
+import { Entypo } from "@react-native-vector-icons/entypo";
 import { theme } from "../theme";
 import { styles } from "./ShoppingListItem.styles";
 
