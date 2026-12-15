@@ -43,7 +43,7 @@ The app features a minimalist design focused on functionality and user experienc
 
 ### Prerequisites
 
-- Node.js 22.13+ or 24.3+ (required by Expo SDK 58)
+- Node.js 24 (24.3 or newer; the version is in `.nvmrc`)
 - pnpm 12 (the project uses `pnpm-lock.yaml`; don't mix in npm or yarn). The `packageManager` field in `package.json` pins the version for Corepack and mise.
 - **Android:** Android Studio with an emulator (AVD) set up, JDK 17, and `ANDROID_HOME` set
 - **iOS:** Xcode with an iOS simulator runtime installed
