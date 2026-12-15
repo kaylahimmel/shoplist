@@ -20,17 +20,17 @@ The app features a minimalist design focused on functionality and user experienc
 
 ### Core Technologies
 
-- **React Native** (0.81.4) - Cross-platform mobile development
-- **Expo** (54.0.0) - Development platform and toolchain
-- **TypeScript** (5.9.2) - Type-safe JavaScript development
-- **Expo Router** (6.0.7) - File-based routing for React Native
+- **React Native** (0.88) - Cross-platform mobile development
+- **Expo** (SDK 58) - Development platform and toolchain
+- **TypeScript** (6.0) - Type-safe JavaScript development
+- **Expo Router** (58.1) - File-based routing for React Native
 
 ### Key Dependencies
 
 - **@react-native-async-storage/async-storage** - Local data persistence
 - **expo-haptics** - Haptic feedback for better UX
 - **expo-notifications** - Push notification support
-- **@expo/vector-icons** - Icon library
+- **@react-native-vector-icons/entypo** - Entypo icon set
 - **react-native-safe-area-context** - Safe area handling
 
 ### Development Tools
@@ -43,7 +43,7 @@ The app features a minimalist design focused on functionality and user experienc
 
 ### Prerequisites
 
-- Node.js 20.19.4 or higher
+- Node.js 22.13+ or 24.3+ (required by Expo SDK 58)
 - pnpm 12 (the project uses `pnpm-lock.yaml`; don't mix in npm or yarn). The `packageManager` field in `package.json` pins the version for Corepack and mise.
 - **Android:** Android Studio with an emulator (AVD) set up, JDK 17, and `ANDROID_HOME` set
 - **iOS:** Xcode with an iOS simulator runtime installed
@@ -92,20 +92,20 @@ Rebuild with `pnpm android` / `pnpm ios` after you add or upgrade a package with
 
 ### Scripts
 
-| Script | What it does |
-| --- | --- |
-| `pnpm start` | Starts Metro for an installed development build |
-| `pnpm android` / `pnpm ios` | Builds and installs the development build, then starts Metro |
-| `pnpm build:android` / `pnpm build:ios` | Builds and installs the development build without starting Metro |
-| `pnpm native:clean` | Deletes and regenerates the `android/` and `ios/` folders from `app.json` |
-| `pnpm lint` | Runs ESLint with Prettier |
+| Script                                  | What it does                                                              |
+| --------------------------------------- | ------------------------------------------------------------------------- |
+| `pnpm start`                            | Starts Metro for an installed development build                           |
+| `pnpm android` / `pnpm ios`             | Builds and installs the development build, then starts Metro              |
+| `pnpm build:android` / `pnpm build:ios` | Builds and installs the development build without starting Metro          |
+| `pnpm native:clean`                     | Deletes and regenerates the `android/` and `ios/` folders from `app.json` |
+| `pnpm lint`                             | Runs ESLint with Prettier                                                 |
 
 To pick a specific emulator or simulator, pass its name: `pnpm android --device Pixel_8_Pro_API_36`. On Android that's the AVD name, not the `adb devices` ID.
 
 ### Troubleshooting
 
 - **"No development build (com.shoplist.app) for this project is installed":** the app isn't on that device yet. Run `pnpm android` or `pnpm ios`.
-- **"Can't determine id of Simulator app":** Xcode 27.2 replaced the Simulator app with DeviceHub, and Expo SDK 54's CLI only looks for Simulator. iOS simulator builds need Expo SDK 57 or later. Until then, use Android, or build `ios/` from Xcode (`xed ios`, then ⌘R).
+- **"React Native version mismatch" after changing Expo SDK or React Native versions:** Metro is serving cached JavaScript from the old version. Stop Metro and run `pnpm start --clear`.
 
 ## 📱 Features
 
