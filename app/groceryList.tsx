@@ -14,20 +14,20 @@ import { ShoppingListItemType } from "../types/shoppingList.types";
 import { orderList } from "../utils/orderList";
 import { getFromStorage, setSaveToStorage } from "../utils/storage";
 
+const animateEaseIn = () =>
+  LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+
 const storageKey = "shopping-list";
 
 export default function GroceryListScreen() {
   const [shoppingList, setShoppingList] = useState<ShoppingListItemType[]>([]);
   const [value, setValue] = useState<string>();
-  const animateEaseIn = LayoutAnimation.configureNext(
-    LayoutAnimation.Presets.easeInEaseOut,
-  );
 
   useEffect(() => {
     const fetchInitial = async () => {
       const data = await getFromStorage(storageKey);
       if (data) {
-        animateEaseIn;
+        animateEaseIn();
         setShoppingList(data);
       }
     };
@@ -44,17 +44,17 @@ export default function GroceryListScreen() {
         },
         ...shoppingList,
       ];
-      animateEaseIn;
+      animateEaseIn();
       setShoppingList(newShoppingList);
-      setSaveToStorage(storageKey, shoppingList);
+      setSaveToStorage(storageKey, newShoppingList);
       setValue("");
     }
   };
 
   const handleDelete = (id: string) => {
     const newShoppingList = shoppingList.filter((item) => item.id !== id);
-    setSaveToStorage(storageKey, shoppingList);
-    animateEaseIn;
+    setSaveToStorage(storageKey, newShoppingList);
+    animateEaseIn();
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     setShoppingList(newShoppingList);
   };
@@ -79,7 +79,7 @@ export default function GroceryListScreen() {
       }
     });
     setSaveToStorage(storageKey, newShoppingList);
-    animateEaseIn;
+    animateEaseIn();
     setShoppingList(newShoppingList);
   };
 
