@@ -8,3 +8,11 @@ autoInstallPeers: false
 allowBuilds:
   # Checks its native binary is present (used by eslint-config-expo).
   unrs-resolver@1.11.1: true
+
+# Security fixes for development tools, until their parents ship them.
+overrides:
+  # GHSA for zod < 4.6.6 (high). eslint-plugin-react-hooks accepts zod 3 or 4.
+  zod: ^4.6.6
+  # minimatch advisories fixed in 11.0.8 (moderate). @expo/fingerprint asks for
+  # ^10.2.6 but only uses `new Minimatch(...)`, whose API is the same in 11.
+  "@expo/fingerprint>minimatch": ^11.0.8
